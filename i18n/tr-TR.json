@@ -3495,6 +3495,7 @@
 		"relations": {
 			"title": "İlişkiler",
 			"tasksInProject": "Projedeki talepler",
+			"tasksInOtherProjects": "Tasks in other projects",
 			"linkError": "Talep bağlanamadı",
 			"empty": "İlişkili talep yok",
 			"searchPlaceholder": "Bağlanacak talep ara...",

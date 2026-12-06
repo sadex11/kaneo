@@ -3495,6 +3495,7 @@
 		"relations": {
 			"title": "Релации",
 			"tasksInProject": "Задачи во проект",
+			"tasksInOtherProjects": "Tasks in other projects",
 			"linkError": "Неуспешно поврзување на задача",
 			"empty": "Нема поврзани задачи",
 			"searchPlaceholder": "Пребарај задачи за поврзување...",

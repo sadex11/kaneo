@@ -36,10 +36,12 @@ import {
 import useCreateTaskRelation from "@/hooks/mutations/task-relation/use-create-task-relation";
 import useDeleteTaskRelation from "@/hooks/mutations/task-relation/use-delete-task-relation";
 import useGetProject from "@/hooks/queries/project/use-get-project";
+import useGlobalSearch from "@/hooks/queries/search/use-global-search";
 import { useGetTasks } from "@/hooks/queries/task/use-get-tasks";
 import useGetTaskRelations from "@/hooks/queries/task-relation/use-get-task-relations";
 import useActiveWorkspace from "@/hooks/queries/workspace/use-active-workspace";
 import { useGetActiveWorkspaceUsers } from "@/hooks/queries/workspace-users/use-get-active-workspace-users";
+import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useWorkspacePermission } from "@/hooks/use-workspace-permission";
 import { getColumnIcon } from "@/lib/column";
 import { toast } from "@/lib/toast";
@@ -70,6 +72,8 @@ type TaskItem = {
   title: string;
   number: number | null;
   status: string;
+  // Set only for tasks that live outside the current project.
+  projectSlug?: string;
 };
 
 type TaskGroup = {
@@ -195,15 +199,58 @@ export default function TaskRelations({
     (t) => !existingRelatedTaskIds.has(t.id),
   );
 
+  // Tasks from other projects of the workspace: the relation API accepts them,
+  // but the board data above only covers the current project.
+  const debouncedQuery = useDebouncedValue(searchQuery.trim(), 250);
+  const { data: searchData } = useGlobalSearch({
+    q: debouncedQuery,
+    type: "tasks",
+    workspaceId,
+    limit: 20,
+  });
+
+  const otherProjectTasks = useMemo<TaskItem[]>(() => {
+    const results = (searchData?.results ?? []) as Array<{
+      id: string;
+      title: string;
+      projectId?: string;
+      projectSlug?: string;
+      taskNumber?: number;
+      status?: string;
+    }>;
+    return results
+      .filter(
+        (r) =>
+          r.projectId !== projectId &&
+          r.id !== taskId &&
+          !existingRelatedTaskIds.has(r.id),
+      )
+      .map((r) => ({
+        id: r.id,
+        title: r.title,
+        number: r.taskNumber ?? null,
+        status: r.status ?? "",
+        projectSlug: r.projectSlug,
+      }));
+  }, [searchData, projectId, taskId, existingRelatedTaskIds]);
+
   const commandGroups = useMemo<TaskGroup[]>(() => {
-    return [
+    const groups: TaskGroup[] = [
       {
         value: "tasks",
         label: t("tasks:relations.tasksInProject"),
         items: filteredTasks,
       },
     ];
-  }, [filteredTasks, t]);
+    if (otherProjectTasks.length > 0) {
+      groups.push({
+        value: "other-projects",
+        label: t("tasks:relations.tasksInOtherProjects"),
+        items: otherProjectTasks,
+      });
+    }
+    return groups;
+  }, [filteredTasks, otherProjectTasks, t]);
 
   const handleLinkTask = async (pickedTaskId: string) => {
     const previousParent =
@@ -390,7 +437,7 @@ export default function TaskRelations({
                         {(item: TaskItem) => (
                           <CommandItem
                             key={item.id}
-                            value={`${project?.slug}-${item.number} ${item.title}`}
+                            value={`${item.projectSlug ?? project?.slug}-${item.number} ${item.title}`}
                             onClick={() => handleLinkTask(item.id)}
                             className="flex items-center gap-3 py-2"
                           >
@@ -400,7 +447,7 @@ export default function TaskRelations({
                               columnIconBySlug.get(item.status),
                             )}
                             <span className="text-xs text-muted-foreground shrink-0 font-mono">
-                              {project?.slug}-{item.number}
+                              {item.projectSlug ?? project?.slug}-{item.number}
                             </span>
                             <span className="text-sm truncate flex-1">
                               {item.title}

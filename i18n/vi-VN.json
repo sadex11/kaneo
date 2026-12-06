@@ -3441,6 +3441,7 @@
 		"relations": {
 			"title": "Liên kết",
 			"tasksInProject": "Công việc trong dự án",
+			"tasksInOtherProjects": "Tasks in other projects",
 			"linkError": "Không thể liên kết công việc",
 			"empty": "Không có công việc liên kết",
 			"searchPlaceholder": "Tìm công việc để liên kết...",

@@ -3495,6 +3495,7 @@
 		"relations": {
 			"title": "Beziehungen",
 			"tasksInProject": "Aufgaben im Projekt",
+			"tasksInOtherProjects": "Tasks in other projects",
 			"linkError": "Aufgabe konnte nicht verknüpft werden",
 			"empty": "Keine verknüpften Aufgaben",
 			"searchPlaceholder": "Aufgaben zum Verknüpfen suchen...",

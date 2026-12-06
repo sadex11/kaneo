@@ -3495,6 +3495,7 @@
 		"relations": {
 			"title": "Əlaqələr",
 			"tasksInProject": "Layihədəki tapşırıqlar",
+			"tasksInOtherProjects": "Tasks in other projects",
 			"linkError": "Tapşırığı əlaqələndirmək alınmadı",
 			"empty": "Əlaqəli tapşırıq yoxdur",
 			"searchPlaceholder": "Əlaqələndirmək üçün tapşırıqları axtar...",

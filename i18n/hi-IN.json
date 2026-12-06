@@ -3495,6 +3495,7 @@
 		"relations": {
 			"title": "संबंध",
 			"tasksInProject": "प्रोजेक्ट में कार्य",
+			"tasksInOtherProjects": "Tasks in other projects",
 			"linkError": "कार्य लिंक करने में विफल",
 			"empty": "कोई संबंधित कार्य नहीं",
 			"searchPlaceholder": "लिंक करने के लिए कार्य खोजें...",

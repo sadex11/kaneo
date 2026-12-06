@@ -3549,6 +3549,7 @@
 		"relations": {
 			"title": "Relazioni",
 			"tasksInProject": "Attività nel progetto",
+			"tasksInOtherProjects": "Tasks in other projects",
 			"linkError": "Collegamento attività fallito",
 			"empty": "Nessuna attività correlata",
 			"searchPlaceholder": "Cerca attività da collegare...",

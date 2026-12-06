@@ -14246,6 +14246,7 @@
 							"type": "string"
 						},
 						"tasksInProject": {
+						"tasksInOtherProjects": "Tasks in other projects",
 							"type": "string"
 						},
 						"linkError": {

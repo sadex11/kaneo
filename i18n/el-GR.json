@@ -3495,6 +3495,7 @@
 		"relations": {
 			"title": "Σχέσεις",
 			"tasksInProject": "Εργασίες στο έργο",
+			"tasksInOtherProjects": "Tasks in other projects",
 			"linkError": "Αποτυχία σύνδεσης εργασίας",
 			"empty": "Δεν υπάρχουν σχετικές εργασίες",
 			"searchPlaceholder": "Αναζήτηση εργασιών για σύνδεση...",

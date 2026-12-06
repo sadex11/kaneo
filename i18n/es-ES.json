@@ -3549,6 +3549,7 @@
 		"relations": {
 			"title": "Relaciones",
 			"tasksInProject": "Tareas en el proyecto",
+			"tasksInOtherProjects": "Tasks in other projects",
 			"linkError": "Error al vincular tarea",
 			"empty": "No hay tareas relacionadas",
 			"searchPlaceholder": "Buscar tareas para vincular...",

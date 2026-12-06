@@ -3441,6 +3441,7 @@
 		"relations": {
 			"title": "Relasi",
 			"tasksInProject": "Tugas dalam proyek",
+			"tasksInOtherProjects": "Tasks in other projects",
 			"linkError": "Gagal menautkan tugas",
 			"empty": "Tidak ada tugas terkait",
 			"searchPlaceholder": "Cari tugas untuk ditautkan...",

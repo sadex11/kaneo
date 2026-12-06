@@ -3495,6 +3495,7 @@
 		"relations": {
 			"title": "Relaties",
 			"tasksInProject": "Taken in project",
+			"tasksInOtherProjects": "Tasks in other projects",
 			"linkError": "Koppelen van taak mislukt",
 			"empty": "Geen gerelateerde taken",
 			"searchPlaceholder": "Zoek taken om te koppelen...",

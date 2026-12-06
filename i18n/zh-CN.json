@@ -3441,6 +3441,7 @@
 		"relations": {
 			"title": "关联",
 			"tasksInProject": "项目内任务",
+			"tasksInOtherProjects": "Tasks in other projects",
 			"linkError": "关联任务失败",
 			"empty": "无关联任务",
 			"searchPlaceholder": "搜索要关联的任务…",

@@ -3603,6 +3603,7 @@
 		"relations": {
 			"title": "Зв'язки",
 			"tasksInProject": "Завдання в проєкті",
+			"tasksInOtherProjects": "Tasks in other projects",
 			"linkError": "Не вдалося зв'язати завдання",
 			"empty": "Немає пов'язаних завдань",
 			"searchPlaceholder": "Пошук завдань для зв'язування...",

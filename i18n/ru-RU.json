@@ -3611,6 +3611,7 @@
 		"relations": {
 			"title": "Связи",
 			"tasksInProject": "Задачи в проекте",
+			"tasksInOtherProjects": "Tasks in other projects",
 			"linkError": "Не удалось связать задачу",
 			"empty": "Нет связанных задач",
 			"searchPlaceholder": "Поиск задач для связывания...",

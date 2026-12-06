@@ -3441,6 +3441,7 @@
 		"relations": {
 			"title": "関連",
 			"tasksInProject": "プロジェクト内のタスク",
+			"tasksInOtherProjects": "Tasks in other projects",
 			"linkError": "タスクのリンクに失敗しました",
 			"empty": "関連タスクはありません",
 			"searchPlaceholder": "リンクするタスクを検索...",

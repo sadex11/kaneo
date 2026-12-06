@@ -4182,6 +4182,7 @@
 			"searchPlaceholder": "Szukaj zadań do powiązania...",
 			"selectTask": "Wybierz zadanie do powiązania",
 			"tasksInProject": "Zadania w projekcie",
+			"tasksInOtherProjects": "Tasks in other projects",
 			"title": "Powiązania",
 			"types": {
 				"blocked_by": "blokowane przez",

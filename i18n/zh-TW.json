@@ -3441,6 +3441,7 @@
 		"relations": {
 			"title": "關聯",
 			"tasksInProject": "專案內的任務",
+			"tasksInOtherProjects": "Tasks in other projects",
 			"linkError": "連結任務失敗",
 			"empty": "沒有關聯任務",
 			"searchPlaceholder": "搜尋要連結的任務…",
